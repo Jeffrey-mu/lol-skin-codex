@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="符文之地皮肤图鉴：开启海克斯宝箱，收集英雄联盟官方皮肤。">
+  <title>符文之地皮肤图鉴 · SKIN CODEX</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="grid-lines"></span>
+  </div>
+
+  <header class="topbar">
+    <button class="brand" data-view="home" aria-label="回到开箱页">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span class="brand-copy">
+        <b>SKIN CODEX</b>
+        <small>符文之地皮肤图鉴</small>
+      </span>
+    </button>
+
+    <nav class="topnav" aria-label="主导航">
+      <button data-view="home" class="active">开箱</button>
+      <button data-view="collection">图鉴</button>
+      <button data-view="achievements">成就</button>
+    </nav>
+
+    <div class="purse" title="橙色精粹：重复皮肤会自动分解">
+      <span class="purse-gem" aria-hidden="true">◆</span>
+      <b id="essenceLabel">0</b>
+      <span class="purse-name">精粹</span>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="view active" id="homeView">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> HEXTECH ARCHIVE · PATCH <b id="patchLabel">—</b></p>
+          <h1>把整个符文之地<br><em>收进你的图鉴</em></h1>
+          <p class="lede">从 <b id="totalLabel">—</b> 款官方皮肤中开启海克斯宝箱。每一次开启，都是一张可以收藏的皮肤卡。</p>
+          <div class="hero-actions">
+            <button class="btn primary" id="heroOpen">开启海克斯宝箱</button>
+            <button class="btn ghost" id="heroCollection">查看图鉴</button>
+          </div>
+          <div class="hero-stats">
+            <div><b id="statOwned">0</b><span>已收集</span></div>
+            <div><b id="statPercent">0%</b><span>完成度</span></div>
+            <div><b id="statTop">0</b><span>传说+</span></div>
+            <div><b id="statEssence">0</b><span>橙色精粹</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-ring ring-one"></div>
+          <div class="hero-ring ring-two"></div>
+          <article class="featured-card tier-EX" id="featuredCard" tabindex="0" role="button" aria-label="查看今日展示皮肤">
+            <div class="featured-art">
+              <img id="featuredArt" alt="">
+              <span class="featured-shine"></span>
+              <span class="tier-badge" id="featuredTier">EX</span>
+            </div>
+            <div class="featured-copy">
+              <span id="featuredChampion">—</span>
+              <strong id="featuredName">—</strong>
+            </div>
+          </article>
+          <div class="featured-caption">FEATURED SKIN</div>
+        </div>
+      </div>
+
+      <section class="section chest-section" aria-labelledby="chestTitle">
+        <div class="section-head">
+          <p class="eyebrow">OPEN A CHEST</p>
+          <h2 id="chestTitle">海克斯宝箱</h2>
+          <p>每次开启随机获得一款皮肤。重复皮肤会自动分解为橙色精粹，用来合成你想要的皮肤。</p>
+        </div>
+
+        <div class="chest-layout">
+          <div class="chest-stage" aria-hidden="true">
+            <div class="chest-glow"></div>
+            <div class="hex-chest" id="chestVisual">
+              <span class="chest-lid"></span>
+              <span class="chest-body">
+                <i class="chest-seam"></i>
+                <b class="chest-lock">✦</b>
+              </span>
+              <span class="chest-spark spark-a"></span>
+              <span class="chest-spark spark-b"></span>
+              <span class="chest-spark spark-c"></span>
+            </div>
+            <p class="chest-note">HEXTECH CHEST</p>
+          </div>
+
+          <div class="chest-panel">
+            <div class="chest-buttons">
+              <button class="btn primary big" id="openOne">
+                <span>开启 1 次</span>
+                <small>1 款皮肤</small>
+              </button>
+              <button class="btn gold big" id="openTen">
+                <span>十连开启</span>
+                <small>必出 1 款史诗+</small>
+              </button>
+            </div>
+            <div class="odds" id="oddsList" aria-label="掉落概率"></div>
+            <p class="fine-print">概率为展示用，抽中后优先补全你尚未拥有的同稀有度皮肤。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="recentTitle">
+        <div class="section-head row">
+          <div>
+            <p class="eyebrow">RECENT DROPS</p>
+            <h2 id="recentTitle">最近获得</h2>
+          </div>
+          <button class="link" data-view="collection">全部图鉴 <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="recent-row" id="recentRow"></div>
+      </section>
+
+      <section class="section note-section">
+        <div class="note-card">
+          <span class="note-mark" aria-hidden="true">✦</span>
+          <div>
+            <h3>关于这个图鉴</h3>
+            <p>皮肤名称、原画与稀有度来自 Riot 公开的游戏数据。当前版本共收录 <b id="totalLabel2">—</b> 款皮肤，包含 <b id="championLabel">—</b> 位英雄。非官方粉丝作品，皮肤素材版权归 Riot Games 所有。</p>
+          </div>
+          <button class="btn tiny ghost" id="aboutButton">数据来源</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="collectionView" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">THE CODEX</p>
+          <h1>皮肤图鉴</h1>
+          <p id="collectionSub">—</p>
+        </div>
+        <div class="completion">
+          <div class="completion-ring" id="completionRing"><b id="completionPercent">0%</b></div>
+          <span>收集完成度</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="搜索皮肤或英雄" autocomplete="off">
+        </label>
+        <select id="championSelect" aria-label="按英雄筛选"></select>
+        <select id="lineSelect" aria-label="按皮肤系列筛选"></select>
+        <select id="sortSelect" aria-label="排序方式">
+          <option value="default">默认排序</option>
+          <option value="rarity">稀有度从高到低</option>
+          <option value="name">名称排序</option>
+        </select>
+      </div>
+
+      <div class="filter-stack">
+        <div class="chips" id="tierChips" aria-label="按稀有度筛选"></div>
+        <div class="chips subtle" id="ownedChips" aria-label="按拥有状态筛选"></div>
+      </div>
+
+      <div class="collection-bar">
+        <span id="collectionCount">—</span>
+        <span id="collectionFilterCount">—</span>
+      </div>
+
+      <div class="skin-grid" id="collectionGrid"></div>
+      <div class="load-more-wrap">
+        <button class="btn ghost" id="loadMore" hidden>加载更多</button>
+      </div>
+    </section>
+
+    <section class="view" id="achievementsView" hidden>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">MILESTONES</p>
+          <h1>收藏成就</h1>
+          <p id="achievementSub">—</p>
+        </div>
+        <div class="achievement-count" id="achievementCount">0 / 0</div>
+      </div>
+      <div class="achievement-grid" id="achievementGrid"></div>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="底部导航">
+    <button data-view="home" class="active" aria-current="page">
+      <span class="dock-icon" aria-hidden="true">✦</span>
+      <span>开箱</span>
+    </button>
+    <button data-view="collection">
+      <span class="dock-icon" aria-hidden="true">▤</span>
+      <span>图鉴</span>
+    </button>
+    <button data-view="achievements">
+      <span class="dock-icon" aria-hidden="true">♛</span>
+      <span>成就</span>
+    </button>
+    <button id="dockAbout">
+      <span class="dock-icon" aria-hidden="true">i</span>
+      <span>关于</span>
+    </button>
+  </nav>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+  <div class="modal" id="revealLayer" hidden>
+    <div class="modal-backdrop" data-close-reveal></div>
+    <div class="reveal-flash" id="revealFlash" aria-hidden="true"></div>
+    <div class="modal-shell reveal-shell" role="dialog" aria-modal="true" aria-labelledby="revealTitle">
+      <button class="modal-close" id="revealClose" aria-label="关闭">×</button>
+      <h2 class="sr-only" id="revealTitle">开箱结果</h2>
+      <div id="revealStage"></div>
+      <div class="reveal-actions" id="revealActions"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="detailLayer" hidden>
+    <div class="modal-backdrop" data-close-detail></div>
+    <div class="modal-shell detail-shell" role="dialog" aria-modal="true" aria-labelledby="detailName">
+      <button class="modal-close" id="detailClose" aria-label="关闭">×</button>
+      <div class="detail-art">
+        <img id="detailSplashBg" class="detail-splash-bg" alt="" aria-hidden="true">
+        <img id="detailSplash" alt="">
+        <div class="detail-art-gradient"></div>
+        <div class="detail-art-top">
+          <span class="tier-badge" id="detailTier">—</span>
+          <span class="legacy-badge" id="detailLegacy" hidden>限定</span>
+        </div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-champion">
+          <img id="detailChampionIcon" alt="">
+          <div>
+            <span id="detailChampion">—</span>
+            <small id="detailChampionTitle">—</small>
+          </div>
+        </div>
+        <h2 id="detailName">—</h2>
+        <p class="detail-line" id="detailLine">—</p>
+        <p class="detail-desc" id="detailDescription">—</p>
+        <div class="detail-meta">
+          <span id="detailRarity">—</span>
+          <span id="detailStatus">—</span>
+        </div>
+        <div class="detail-actions">
+          <button class="btn primary" id="detailCraft">合成</button>
+          <button class="btn ghost" id="detailFavorite">☆ 收藏</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="aboutLayer" hidden>
+    <div class="modal-backdrop" data-close-about></div>
+    <div class="modal-shell about-shell" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <button class="modal-close" id="aboutClose" aria-label="关闭">×</button>
+      <p class="eyebrow">ABOUT THE DATA</p>
+      <h2 id="aboutTitle">数据来源</h2>
+      <p>这是一个非官方粉丝作品，用来展示英雄联盟皮肤收集玩法。皮肤名称、原画、英雄头像与稀有度来自 Riot Games 公开的游戏数据：</p>
+      <ul>
+        <li><b>Data Dragon</b>：英雄名称、皮肤 ID、官方原画与加载图。</li>
+        <li><b>CommunityDragon</b>：客户端皮肤数据中的稀有度、限定标记、皮肤系列与中文描述。</li>
+      </ul>
+      <p class="about-meta" id="aboutMeta">—</p>
+      <p class="about-warning">皮肤素材版权归 Riot Games 所有。本项目与 Riot Games 没有关联，也不代表官方立场。</p>
+      <div class="about-actions">
+        <button class="btn ghost" id="resetButton">重置我的图鉴</button>
+        <button class="btn primary" id="aboutDone">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/skins.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
